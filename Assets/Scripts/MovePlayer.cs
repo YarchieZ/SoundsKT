@@ -2,15 +2,26 @@ using UnityEngine;
 
 public class MovePlayer : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private float speed;
+    private Rigidbody2D _rb;
+
+    public bool IsFlipped {get; private set;}
+    
+    private void Start()
     {
-        
+        _rb = GetComponent<Rigidbody2D>();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void FixedUpdate()
     {
-        
+        _rb.linearVelocity = new Vector2(speed * Input.GetAxis("Horizontal"), _rb.linearVelocity.y);
+        if (Input.GetAxis("Horizontal") > 0)
+        {
+            IsFlipped = true;
+        }
+        else
+        {
+            IsFlipped = false;
+        }
     }
 }
