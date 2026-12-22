@@ -12,9 +12,8 @@ public class MovePlayer : MonoBehaviour
         _rb = GetComponent<Rigidbody2D>();
     }
 
-    private void FixedUpdate()
+    private void Update()
     {
-        _rb.linearVelocity = new Vector2(speed * Input.GetAxis("Horizontal"), _rb.linearVelocity.y);
         if (Input.GetAxis("Horizontal") > 0)
         {
             IsFlipped = true;
@@ -23,5 +22,9 @@ public class MovePlayer : MonoBehaviour
         {
             IsFlipped = false;
         }
+    }
+    private void FixedUpdate()
+    {
+        _rb.linearVelocity = new Vector2(speed * Input.GetAxis("Horizontal"), _rb.linearVelocity.y);
     }
 }

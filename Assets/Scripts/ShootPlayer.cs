@@ -14,7 +14,7 @@ public class ShootPlayer : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetMouseButtonDown(1))
+        if (Input.GetMouseButtonDown(0))
         {
             if (_movePlayer.IsFlipped)
             {
