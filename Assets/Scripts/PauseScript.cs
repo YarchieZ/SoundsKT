@@ -8,7 +8,7 @@ public class PauseScript : MonoBehaviour
     [SerializeField] private Button resumeButton;
     [SerializeField] private Button pauseButton;
     [SerializeField] private Button restartButton;
-    private bool _isPaused = false;
+    public bool IsPaused {get; private set; }
 
     private void Start()
     {
@@ -19,9 +19,9 @@ public class PauseScript : MonoBehaviour
 
     private void RemovePause()
     {
-        if (_isPaused)
+        if (IsPaused)
         {
-            _isPaused = false;
+            IsPaused = false;
             Time.timeScale = 1;
             settingsPanel.SetActive(false);
         }
@@ -36,7 +36,7 @@ public class PauseScript : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            if (_isPaused)
+            if (IsPaused)
             {
                 RemovePause();
             }
@@ -48,9 +48,9 @@ public class PauseScript : MonoBehaviour
     }
     private void Pause()
     {
-        if (!_isPaused)
+        if (!IsPaused)
         {
-            _isPaused = true;
+            IsPaused = true;
             Time.timeScale = 0;
             settingsPanel.SetActive(true);
         }

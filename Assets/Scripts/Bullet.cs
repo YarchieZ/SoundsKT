@@ -10,7 +10,11 @@ public class Bullet : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            Destroy(collision.gameObject);
+            Enemy enemy = collision.GetComponent<Enemy>();
+            enemy.DeathSound();
+            BoxCollider2D collider = collision.GetComponent<BoxCollider2D>();
+            collider.enabled = false;
+            Destroy(collision.gameObject, 1f);
             Destroy(gameObject);
         }
     }

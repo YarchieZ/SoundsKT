@@ -3,10 +3,14 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     [SerializeField] private float speed;
+    [SerializeField] private AudioSource audioSource;
     private Transform player;
+    private ChangeVolume _volumeScript;
 
     private void Start()
     {
+        _volumeScript = FindAnyObjectByType<ChangeVolume>();
+        Debug.Log(_volumeScript);
         player = GameObject.FindGameObjectWithTag("Player").transform;
     }
 
@@ -22,6 +26,11 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    public void DeathSound()
+    {
+        audioSource.volume = _volumeScript.SavedVolume;
+        audioSource.Play();
+    }
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
